@@ -71,7 +71,10 @@ app.use(expressLayouts);
 
 // module.exports = { uploadProduct };
 
+// Client
+const home = require('./routes/client/homeRoutes');
 
+// Admin
 const dashboardRoutes = require('./routes/admin/dashboardRoutes');
 const categoryRoutes = require('./routes/admin/categoryRoutes');
 
@@ -79,6 +82,9 @@ const categoryRoutes = require('./routes/admin/categoryRoutes');
 
 app.use("/", dashboardRoutes);
 app.use("/admin", categoryRoutes);
+
+
+app.use("/", home);
 
 
 const port = 3030;
