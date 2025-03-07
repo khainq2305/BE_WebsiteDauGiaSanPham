@@ -1,0 +1,138 @@
+<div class="container">
+    <div class="page-inner">
+        <div class="page-wrapper">
+            <!-- ============================================================== -->
+            <!-- Bread crumb and right sidebar toggle -->
+            <!-- ============================================================== -->
+            <div class="page-breadcrumb">
+                <div class="row">
+                    <div class="col-12 d-flex no-block align-items-center">
+                        <h4 class="page-title">QUẢN LÝ LOẠI SẢN PHẨM</h4>
+                        <div class="ms-auto text-end">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/admin">Trang chủ</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Danh sách loại sản phẩm</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================================== -->
+            <!-- End Bread crumb and right sidebar toggle -->
+            <!-- ============================================================== -->
+            <!-- ============================================================== -->
+            <!-- Container fluid  -->
+            <!-- ============================================================== -->
+            <div class="container-fluid">
+                <!-- ============================================================== -->
+                <!-- Start Page Content -->
+                <!-- ============================================================== -->
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Danh sách loại sản phẩm</h5>
+
+                                <table class="table  table-fixed table-hover" id="dataTableHover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th width="10px">ID</th>
+                                            <th width="250px">Tên</th>
+                                            <th width="200px">Ảnh</th>
+                                            <th width="200px">Trạng thái</th>
+                                            <th width="200px">Hành động</th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th>Id</th>
+                                            <th>Tên danh mục</th>
+                                            <th>Hình ảnh</th>
+                                            <th>Trạng thái</th>
+                                            <th>Khác</th>
+                                        </tr>
+                                    </tfoot>
+                                    <tbody>
+                                        <% category.forEach((calog, index)=> { %>
+                                            <tr>
+                                                <td>
+                                                    <%= index + 1 %>
+                                                </td>
+                                                <td>
+                                                    <%= calog.name %>
+                                                </td>
+                                                <td>
+                                                    <img src="/assets/uploads/categories/<%= calog.image %>" alt=""
+                                                        width="100px" height="100px" class="">
+                                                </td>
+                                                <% if (calog.status===1) { %>
+                                                    <td>
+                                                        <p class="bg-warning text-white text-center w-auto rounded">Hiển
+                                                            thị</p>
+                                                    </td>
+                                                    <% } else { %>
+                                                        <td>
+                                                            <p class="bg-danger text-white text-center w-auto rounded">
+                                                                Ẩn</p>
+                                                        </td>
+                                                        <% } %>
+                                                            <td class="d-flex">
+                                                                <a href="/admin/category/update/<%= calog.id %>"
+                                                                    class="btn btn-sm btn-primary">Sửa</a>
+                                                                <form
+                                                                    action="/admin/category/isDelete/<%= calog.id %>?_method=PATCH"
+                                                                    method="post" class="col-6">
+                                                                    <button class="btn btn-sm btn-danger"
+                                                                        onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục: <%= calog.name %> không?')">Xóa</button>
+                                                                </form>
+                                                            </td>
+                                            </tr>
+                                            <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ============================================================== -->
+                <!-- End PAge Content -->
+                <!-- ============================================================== -->
+                <!-- ============================================================== -->
+                <!-- Right sidebar -->
+                <!-- ============================================================== -->
+                <!-- .right-sidebar -->
+                <!-- ============================================================== -->
+                <!-- End Right sidebar -->
+                <!-- ============================================================== -->
+            </div>
+            <!-- ============================================================== -->
+            <!-- End Container fluid  -->
+            <!-- ============================================================== -->
+            <!-- ============================================================== -->
+
+        </div>
+    </div>
+
+    <script>
+        // Hàm xử lý xác nhận xóa bằng SweetAlert2
+        function handleDelete(event) {
+            event.preventDefault(); // Ngừng việc gửi form mặc định
+
+            Swal.fire({
+                title: 'Bạn chắc chắn muốn xóa?',
+                text: 'Bạn không thể khôi phục sau khi xóa!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Đồng ý',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Nếu xác nhận, gửi form
+                    event.target.submit();
+                }
+            });
+        }
+    </script>

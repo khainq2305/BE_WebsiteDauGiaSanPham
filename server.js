@@ -12,66 +12,73 @@ app.use(methodOverride('_method'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 const { Sequelize, Op } = require('sequelize');
-const ProductModel = require('./models/ProductModel');
+// const ProductModel = require('./models/ProductModel');
 
 const cookieParser = require("cookie-parser");
 app.use(cookieParser());
 
-const moment = require("moment"); // đỏi định dạng ngày giờ
-app.locals.moment = moment;
+// const moment = require("moment"); // đỏi định dạng ngày giờ
+// app.locals.moment = moment;
 
 app.set("view engine", "ejs");
-
+app.use(express.static(path.join(__dirname,'public')))
+app.use(expressLayouts);
 // hiển thị thông báo
-app.use(flash());
-app.use((req, res, next) => {
-   console.log(req.session);
-   res.locals.success = req.flash('success');
-   res.locals.error = req.flash('error');
-   next();
-});
+// app.use(flash());
+// app.use((req, res, next) => {
+//    console.log(req.session);
+//    res.locals.success = req.flash('success');
+//    res.locals.error = req.flash('error');
+//    next();
+// });
 
 // định dạng tiền tệ
-app.locals.formatCurrency = (value) => {
-   return new Intl.NumberFormat('vi-VN', {
-      style: 'currency',
-      currency: 'vnd'
-   }).format(value);
-};
+// app.locals.formatCurrency = (value) => {
+//    return new Intl.NumberFormat('vi-VN', {
+//       style: 'currency',
+//       currency: 'vnd'
+//    }).format(value);
+// };
 
 // kết nối khóa ngoại
-require('./models/Associations');
+// require('./models/Associations');
 
 
 // xử lí file lưu ảnh
-const storageProduct = multer.diskStorage({
-   destination: (req, file, cb) => {
-      cb(null, "public/assets/uploads/Products");
-   },
-   filename: (req, file, cb) => {
-      cb(null, Date.now() + "-" + file.originalname);
-   }
-});
+// const storageProduct = multer.diskStorage({
+//    destination: (req, file, cb) => {
+//       cb(null, "public/assets/uploads/Products");
+//    },
+//    filename: (req, file, cb) => {
+//       cb(null, Date.now() + "-" + file.originalname);
+//    }
+// });
 
-const fileImage = (req, file, cb) => {
-   const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
-   if (allowedTypes.includes(file.mimetype)) {
-      cb(null, true);
-   } else {
-      cb(new Error("Chỉ cho phép định dạng JPG, JPEG, PNG"), false);
-   }
-};
+// const fileImage = (req, file, cb) => {
+//    const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+//    if (allowedTypes.includes(file.mimetype)) {
+//       cb(null, true);
+//    } else {
+//       cb(new Error("Chỉ cho phép định dạng JPG, JPEG, PNG"), false);
+//    }
+// };
 
-const uploadProduct = multer({
-   storage: storageProduct,
-   fileFilter: fileImage,
-   limits: { fileSize: 5 * 1024 * 1024 }
-});
+// const uploadProduct = multer({
+//    storage: storageProduct,
+//    fileFilter: fileImage,
+//    limits: { fileSize: 5 * 1024 * 1024 }
+// });
 
-module.exports = { uploadProduct };
+// module.exports = { uploadProduct };
 
 
-const productsRoutes = require('./routes/Admin/ProductRoutes');
+const dashboardRoutes = require('./routes/admin/dashboardRoutes');
+const categoryRoutes = require('./routes/admin/categoryRoutes');
+
+
+
+app.use("/", dashboardRoutes);
+app.use("/admin", categoryRoutes);
 
 
 const port = 3030;
