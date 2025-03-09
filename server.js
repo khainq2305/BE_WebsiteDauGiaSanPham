@@ -23,6 +23,7 @@ app.use(cookieParser());
 app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname,'public')))
 app.use(expressLayouts);
+
 // hiển thị thông báo
 // app.use(flash());
 // app.use((req, res, next) => {
@@ -72,20 +73,16 @@ app.use(expressLayouts);
 // module.exports = { uploadProduct };
 
 // Client
-const home = require('./routes/client/homeRoutes');
+const clientRoute = require('./routes/client');
+app.use("/", clientRoute);
 
 // Admin
-const dashboardRoutes = require('./routes/admin/dashboardRoutes');
-const categoryRoutes = require('./routes/admin/categoryRoutes');
+const adminRoute = require('./routes/admin');
+app.use("/admin", adminRoute);
 
-
-
-app.use("/", dashboardRoutes);
-app.use("/admin", categoryRoutes);
-
-
-app.use("/", home);
-
+//Api
+const apiRoute = require("./routes/api");
+app.use("/api", apiRoute);
 
 const port = 3030;
 app.listen(port, () => {
