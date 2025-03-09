@@ -4,13 +4,15 @@ const router = express.Router();
 // const CategoryController = require('../controllers/api/categoryController');
 // const ProductController = require('../controllers/api/productController');
 // const UserController = require('../controllers/api/userController');
-// const AuthController = require('../controllers/api/authController');
+// const AuthController = require('../controllers/client/authController');
 // const statisticController = require('../controllers/admin/statisticController');
 
 
 
 // router.post('/register', upload.single('images'),AuthController.register);
 // router.post('/login', AuthController.login);
+// router.post('/register', AuthController.register);
+
 
 // router.get('/categories', CategoryController.getAll);
 // router.get('/categories/:id', CategoryController.detail);
