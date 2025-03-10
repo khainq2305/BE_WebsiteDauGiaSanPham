@@ -1,7 +1,8 @@
 require('dotenv').config();
 
 const express = require('express');
-const app = express();
+const app = express(); 
+app.use(express.json());
 const path = require('path');
 const expressLayouts = require('express-ejs-layouts');
 const multer = require('multer');
@@ -9,19 +10,19 @@ const methodOverride = require('method-override');
 const session = require("express-session");
 const flash = require('express-flash');
 app.use(methodOverride('_method'));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+app.use(express.urlencoded({ extended: true })); 
+
 const { Sequelize, Op } = require('sequelize');
 // const ProductModel = require('./models/ProductModel');
 
-const cookieParser = require("cookie-parser");
-app.use(cookieParser());
+// const cookieParser = require("cookie-parser");
+// app.use(cookieParser());
 
 // const moment = require("moment"); // đỏi định dạng ngày giờ
 // app.locals.moment = moment;
 
 app.set("view engine", "ejs");
-app.use(express.static(path.join(__dirname,'public')))
+app.use(express.static(path.join(__dirname, 'public')))
 app.use(expressLayouts);
 
 // hiển thị thông báo

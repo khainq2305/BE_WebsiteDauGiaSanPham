@@ -1,4 +1,4 @@
-const connection = require('../db');
+const connection = require('../models/db');
 const { DataTypes } = require('sequelize');
 const bcrypt = require('bcryptjs');
 
@@ -10,16 +10,16 @@ const User = connection.define('User', {
    },
    name: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: true
    },
    email: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
       unique: true
    },
    password: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: true
    },
    role: {
     type: DataTypes.TINYINT,

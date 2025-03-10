@@ -1,0 +1,75 @@
+<div class="container d-flex mt-5">
+   <div class="sidebar p-3 col-3">
+
+      <div class="d-flex align-items-center"> 
+      <img src="" alt="" width="50" height="50" class="rounded-circle">
+         <h5 class="text-primary ">Client</h5>
+
+      </div>
+      <ul class="nav flex-column">
+         <li class="nav-item">
+            <a href="#" class="nav-link text-dark p-2 rounded hover-bg-light">
+               <i class="fa fa-user text-primary p-1"></i> <span>Tài Khoản Của Tôi</span>
+            </a>
+         </li>
+         <li class="nav-item">
+            <a href="#" class="nav-link text-dark p-2 rounded hover-bg-light">
+               <i class="fa fa-shopping-cart text-success p-1"></i> Đơn Mua
+            </a>
+         </li>
+         <li class="nav-item">
+            <a href="#" class="nav-link text-dark p-2 rounded hover-bg-light">
+               <i class="fa fa-upload text-warning p-1"></i> Đăng bán sản phẩm
+            </a>
+         </li>
+         <li class="nav-item">
+            <a href="#" class="nav-link text-dark p-2 rounded hover-bg-light">
+               <i class="fa fa-sign-out text-danger p-1"></i> Đăng xuất
+            </a>
+         </li>
+      </ul>
+
+
+   </div>
+   <div class="bg-white p-4 rounded shadow-sm w-50 col-9">
+      <h2 class="mb-4 text-center">Đăng bán sản phẩm đấu giá</h2>
+      <form action="/submit-auction" method="POST" enctype="multipart/form-data">
+
+         <div class="mb-3">
+            <label class="form-label">Tên sản phẩm</label>
+            <input type="text" name="name" class="form-control" required>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Mô tả sản phẩm</label>
+            <textarea name="description" class="form-control" required></textarea>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Danh mục</label>
+            <select name="category_id" class="form-select" required>
+               <option value="1">Danh mục 1</option>
+               <option value="2">Danh mục 2</option>
+            </select>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Giá khởi điểm</label>
+            <input type="number" name="starting_price" class="form-control" required>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Bước giá</label>
+            <input type="number" name="bid_increment" class="form-control" required>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Hình ảnh sản phẩm</label>
+            <input type="file" name="images" accept="image/*" class="form-control" required>
+         </div>
+
+         <button type="submit" class="btn btn-primary w-100">Đăng bán</button>
+      </form>
+   </div>
+
+</div>
