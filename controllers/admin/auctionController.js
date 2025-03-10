@@ -136,6 +136,8 @@ static async getAuctionById(req, res) {
    }
 
    //--------------------------[ DELETE ]---------------------------
+
+   
    static async deleteAuction(req, res) {
       try {
          if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
