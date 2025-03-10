@@ -9,6 +9,8 @@ router.get('/', dashboardController.getAdmin);
 router.get('/category/create', categoryController.getFormCreate);
 
 //----------------[ Auction ]-------------------
+router.get('/auctions', auctionController.getAuction);
+router.get('/auctions/update/:id', auctionController.getAuctionById);
 router.post('/auctions/create', auctionController.createAuction);
 router.delete('/auctions/:id', auctionController.deleteAuction);
 
