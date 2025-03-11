@@ -9,6 +9,27 @@ class auctionController {
    //--------------------------[ GET ALL ]---------------------------
    static async getAuction(req, res) {
       try {
+         if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
+            return res.status(401).json({ message: "Bạn chưa đăng nhập hoặc token không hợp lệ!" });
+         }
+
+         const token = req.headers.authorization.split(" ")[1];
+
+         let decoded;
+         try {
+            decoded = jwt.verify(token, JWT_SECRET);
+         } catch (error) {
+            if (error.name === "TokenExpiredError") {
+               return res.status(401).json({ message: "Token đã hết hạn, vui lòng đăng nhập lại!" });
+            }
+            return res.status(401).json({ message: "Token không hợp lệ!" });
+         }
+
+         const { id: userId, role } = decoded;
+
+         if (!role || role !== 1) {
+            return res.status(403).json({ message: "Bạn không có xem phiên đấu giá!" });
+         }
          const auctions = await auctionsModels.findAll();
 
          return res.status(200).json({ data: auctions });
@@ -21,6 +42,27 @@ class auctionController {
    //--------------------------[ GET BY ID ]---------------------------
    static async getAuctionById(req, res) {
       try {
+         if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
+            return res.status(401).json({ message: "Bạn chưa đăng nhập hoặc token không hợp lệ!" });
+         }
+
+         const token = req.headers.authorization.split(" ")[1];
+
+         let decoded;
+         try {
+            decoded = jwt.verify(token, JWT_SECRET);
+         } catch (error) {
+            if (error.name === "TokenExpiredError") {
+               return res.status(401).json({ message: "Token đã hết hạn, vui lòng đăng nhập lại!" });
+            }
+            return res.status(401).json({ message: "Token không hợp lệ!" });
+         }
+
+         const { id: userId, role } = decoded;
+
+         if (!role || role !== 1) {
+            return res.status(403).json({ message: "Bạn không có xem phiên đấu giá!" });
+         }
          const { id } = req.params;
 
          const auction = await auctionsModels.findOne({
@@ -128,7 +170,7 @@ class auctionController {
          }
 
          const { id } = req.params;
-         const { productId, startingPrice, startTime, endTime, priceStep, priceMaxStep } = req.body;
+         const { productId, startingPrice, startTime, endTime, priceStep, priceMaxStep, status } = req.body;
 
          const auction = await auctionsModels.findOne({ where: { id } });
          if (!auction) {
@@ -144,7 +186,7 @@ class auctionController {
                endTime,
                priceStep,
                priceMaxStep,
-               status: "Upcoming",
+               status,
             },
             { where: { id } }
          );
