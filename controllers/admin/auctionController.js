@@ -9,27 +9,6 @@ class auctionController {
    //--------------------------[ GET ALL ]---------------------------
    static async getAuction(req, res) {
       try {
-         if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
-            return res.status(401).json({ message: "Bạn chưa đăng nhập hoặc token không hợp lệ!" });
-         }
-
-         const token = req.headers.authorization.split(" ")[1];
-
-         let decoded;
-         try {
-            decoded = jwt.verify(token, JWT_SECRET);
-         } catch (error) {
-            if (error.name === "TokenExpiredError") {
-               return res.status(401).json({ message: "Token đã hết hạn, vui lòng đăng nhập lại!" });
-            }
-            return res.status(401).json({ message: "Token không hợp lệ!" });
-         }
-
-         const { id: userId, role } = decoded;
-
-         if (!role || role !== 1) {
-            return res.status(403).json({ message: "Bạn không có xem phiên đấu giá!" });
-         }
          const auctions = await auctionsModels.findAll();
 
          return res.status(200).json({ data: auctions });
@@ -41,28 +20,7 @@ class auctionController {
 
    //--------------------------[ GET BY ID ]---------------------------
    static async getAuctionById(req, res) {
-      try {
-         if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
-            return res.status(401).json({ message: "Bạn chưa đăng nhập hoặc token không hợp lệ!" });
-         }
-
-         const token = req.headers.authorization.split(" ")[1];
-
-         let decoded;
-         try {
-            decoded = jwt.verify(token, JWT_SECRET);
-         } catch (error) {
-            if (error.name === "TokenExpiredError") {
-               return res.status(401).json({ message: "Token đã hết hạn, vui lòng đăng nhập lại!" });
-            }
-            return res.status(401).json({ message: "Token không hợp lệ!" });
-         }
-
-         const { id: userId, role } = decoded;
-
-         if (!role || role !== 1) {
-            return res.status(403).json({ message: "Bạn không có xem phiên đấu giá!" });
-         }
+      try {   
          const { id } = req.params;
 
          const auction = await auctionsModels.findOne({
@@ -102,28 +60,7 @@ class auctionController {
    //--------------------------[ CREATE ]---------------------------
    static async createAuction(req, res) {
       try {
-         if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
-            return res.status(401).json({ message: "Bạn chưa đăng nhập hoặc token không hợp lệ!" });
-         }
-
-         const token = req.headers.authorization.split(" ")[1];
-
-         let decoded;
-         try {
-            decoded = jwt.verify(token, JWT_SECRET);
-         } catch (error) {
-            if (error.name === "TokenExpiredError") {
-               return res.status(401).json({ message: "Token đã hết hạn, vui lòng đăng nhập lại!" });
-            }
-            return res.status(401).json({ message: "Token không hợp lệ!" });
-         }
-
-         const { id: userId, role } = decoded;
-
-         if (!role || role !== 1) {
-            return res.status(403).json({ message: "Bạn không có quyền tạo phiên đấu giá!" });
-         }
-
+        
          const { productId, startingPrice, startTime, endTime, priceStep, priceMaxStep } = req.body;
 
          const auction = await auctionsModels.create({
@@ -151,24 +88,7 @@ class auctionController {
    //--------------------------[ UPDATE ]---------------------------
    static async updateAuction(req, res) {
       try {
-         if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
-            return res.status(401).json({ message: "Bạn chưa đăng nhập hoặc token không hợp lệ!" });
-         }
-
-         const token = req.headers.authorization.split(" ")[1];
-         let decoded;
-         try {
-            decoded = jwt.verify(token, JWT_SECRET);
-         } catch (error) {
-            return res.status(401).json({ message: error.name === "TokenExpiredError" ? "Token đã hết hạn, vui lòng đăng nhập lại!" : "Token không hợp lệ!" });
-         }
-
-         const { id: userId, role } = decoded;
-
-         if (role !== 1) {
-            return res.status(403).json({ message: "Bạn không có quyền sửa phiên đấu giá!" });
-         }
-
+       
          const { id } = req.params;
          const { productId, startingPrice, startTime, endTime, priceStep, priceMaxStep, status } = req.body;
 
@@ -206,25 +126,6 @@ class auctionController {
 
    static async deleteAuction(req, res) {
       try {
-         if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
-            return res.status(401).json({ message: "Bạn chưa đăng nhập hoặc token không hợp lệ!" });
-         }
-
-         const token = req.headers.authorization.split(" ")[1];
-
-         let decoded;
-         try {
-            decoded = jwt.verify(token, JWT_SECRET);
-         } catch (error) {
-            return res.status(401).json({ message: error.name === "TokenExpiredError" ? "Token đã hết hạn, vui lòng đăng nhập lại!" : "Token không hợp lệ!" });
-         }
-
-         const { id: userId, role } = decoded;
-
-         if (role !== 1) {
-            return res.status(403).json({ message: "Bạn không có quyền xóa phiên đấu giá!" });
-         }
-
          const { id } = req.params;
 
          const auction = await auctionsModels.findOne({ where: { id } });
