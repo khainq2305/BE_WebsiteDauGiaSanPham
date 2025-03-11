@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const connection = require('../models/db');
+const connection = require('./db');
 
 const auctionsModels = connection.define('Auctions', {
    id: {
@@ -7,23 +7,23 @@ const auctionsModels = connection.define('Auctions', {
       autoIncrement: true,
       primaryKey: true,
    },
-   product_id: {
+   productId: {
       type: DataTypes.INTEGER,
       allowNull: false,
    },
-   user_id: {
+   userId: {
       type: DataTypes.INTEGER,
       allowNull: false,
    },
-   starting_price: {
+   startingPrice: {
       type: DataTypes.FLOAT,
       allowNull: false,
    },
-   start_time: {
+   startTime: {
       type: DataTypes.DATE,
       allowNull: false,
    },
-   end_time: {
+   endTime: {
       type: DataTypes.DATE,
       allowNull: false,
    },
@@ -32,11 +32,11 @@ const auctionsModels = connection.define('Auctions', {
       allowNull: false,
       defaultValue: 'Upcoming',
    },
-   price_step: {
+   priceStep: {
       type: DataTypes.FLOAT,
       allowNull: false,
    },
-   price_step_max: {
+   priceMaxStep: {
       type: DataTypes.FLOAT,
       allowNull: false,
    }

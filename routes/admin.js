@@ -12,6 +12,7 @@ router.get('/category/create', categoryController.getFormCreate);
 router.get('/auctions', auctionController.getAuction);
 router.get('/auctions/update/:id', auctionController.getAuctionById);
 router.post('/auctions/create', auctionController.createAuction);
+router.patch('/auctions/update/:id', auctionController.updateAuction);
 router.delete('/auctions/:id', auctionController.deleteAuction);
 
 module.exports = router;

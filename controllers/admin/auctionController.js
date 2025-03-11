@@ -1,12 +1,13 @@
 const jwt = require("jsonwebtoken");
-const auctionsModels = require("../../models/auctionsModels");
+const auctionsModels = require("../../models/auctionsModel");
+const { AuctionModel, ProductModel, CategoryModel, ImageModel } = require('../../models/associationsModel');
 
 const JWT_SECRET = process.env.JWT_SECRET || "your_secret_key";
 
 class auctionController {
 
    //--------------------------[ GET ALL ]---------------------------
-static async getAuction(req, res) {
+   static async getAuction(req, res) {
       try {
          const auctions = await auctionsModels.findAll();
 
@@ -18,11 +19,33 @@ static async getAuction(req, res) {
    }
 
    //--------------------------[ GET BY ID ]---------------------------
-static async getAuctionById(req, res) {
+   static async getAuctionById(req, res) {
       try {
          const { id } = req.params;
 
-         const auction = await auctionsModels.findOne({ where: { id } });
+         const auction = await auctionsModels.findOne({
+            where: { id },
+            include: [
+               {
+                  model: ProductModel,
+                  as: 'product',
+                  attributes: ['name'],
+                  include: [
+                     {
+                        model: CategoryModel,
+                        as: 'category',
+                        attributes: ['name'],
+                     },
+                     {
+                        model: ImageModel,
+                        as: 'images',
+                        attributes: ['image'],
+                     }
+                  ]
+               }
+            ]
+         });
+
          if (!auction) {
             return res.status(404).json({ message: "Phiên đấu giá không tồn tại!" });
          }
@@ -53,22 +76,22 @@ static async getAuctionById(req, res) {
             return res.status(401).json({ message: "Token không hợp lệ!" });
          }
 
-         const { id: user_id, role } = decoded;
+         const { id: userId, role } = decoded;
 
          if (!role || role !== 1) {
             return res.status(403).json({ message: "Bạn không có quyền tạo phiên đấu giá!" });
          }
 
-         const { product_id, starting_price, start_time, end_time, price_step, price_step_max } = req.body;
+         const { productId, startingPrice, startTime, endTime, priceStep, priceMaxStep } = req.body;
 
          const auction = await auctionsModels.create({
-            product_id,
-            user_id,
-            starting_price,
-            start_time,
-            end_time,
-            price_step,
-            price_step_max,
+            productId,
+            userId,
+            startingPrice,
+            startTime,
+            endTime,
+            priceStep,
+            priceMaxStep,
             status: "Upcoming",
          });
 
@@ -98,14 +121,14 @@ static async getAuctionById(req, res) {
             return res.status(401).json({ message: error.name === "TokenExpiredError" ? "Token đã hết hạn, vui lòng đăng nhập lại!" : "Token không hợp lệ!" });
          }
 
-         const { id: user_id, role } = decoded;
+         const { id: userId, role } = decoded;
 
          if (role !== 1) {
             return res.status(403).json({ message: "Bạn không có quyền sửa phiên đấu giá!" });
          }
 
          const { id } = req.params;
-         const { product_id, starting_price, start_time, end_time, price_step, price_step_max } = req.body;
+         const { productId, startingPrice, startTime, endTime, priceStep, priceMaxStep } = req.body;
 
          const auction = await auctionsModels.findOne({ where: { id } });
          if (!auction) {
@@ -114,13 +137,14 @@ static async getAuctionById(req, res) {
 
          await auctionsModels.update(
             {
-               product_id,
-               user_id,
-               starting_price,
-               start_time,
-               end_time,
-               price_step,
-               price_step_max
+               productId,
+               userId,
+               startingPrice,
+               startTime,
+               endTime,
+               priceStep,
+               priceMaxStep,
+               status: "Upcoming",
             },
             { where: { id } }
          );
@@ -137,7 +161,7 @@ static async getAuctionById(req, res) {
 
    //--------------------------[ DELETE ]---------------------------
 
-   
+
    static async deleteAuction(req, res) {
       try {
          if (!req.headers.authorization || !req.headers.authorization.startsWith("Bearer ")) {
@@ -153,7 +177,7 @@ static async getAuctionById(req, res) {
             return res.status(401).json({ message: error.name === "TokenExpiredError" ? "Token đã hết hạn, vui lòng đăng nhập lại!" : "Token không hợp lệ!" });
          }
 
-         const { id: user_id, role } = decoded;
+         const { id: userId, role } = decoded;
 
          if (role !== 1) {
             return res.status(403).json({ message: "Bạn không có quyền xóa phiên đấu giá!" });

@@ -17,6 +17,10 @@ const User = connection.define('User', {
       allowNull: true,
       unique: true
    },
+   phone:{
+      type: DataTypes.STRING,
+      allowNull: true
+   },
    password: {
       type: DataTypes.STRING,
       allowNull: true
@@ -27,7 +31,7 @@ const User = connection.define('User', {
  },
 }, {
    tableName: 'users',
-   timestamps: true,
+   timestamps: false,
 });
 
 User.beforeCreate(async (user, options) => {
