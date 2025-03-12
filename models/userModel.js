@@ -1,6 +1,5 @@
-const connection = require('../models/db');
 const { DataTypes } = require('sequelize');
-const bcrypt = require('bcryptjs');
+const connection = require('./db');
 
 const User = connection.define('User', {
    id: {
@@ -17,7 +16,7 @@ const User = connection.define('User', {
       allowNull: true,
       unique: true
    },
-   phone:{
+   phone: {
       type: DataTypes.STRING,
       allowNull: true
    },
@@ -26,21 +25,26 @@ const User = connection.define('User', {
       allowNull: true
    },
    role: {
-    type: DataTypes.TINYINT,
-    allowNull: true
- },
+      type: DataTypes.TINYINT,
+      allowNull: true
+   },
+   status: {
+      type: DataTypes.TINYINT,
+      allowNull: true
+   },
+   createdAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW
+   },
+   updateAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW
+   }
 }, {
    tableName: 'users',
    timestamps: false,
 });
-
-User.beforeCreate(async (user, options) => {
-   const salt = await bcrypt.genSalt(10);
-   user.password = await bcrypt.hash(user.password, salt);
-});
-
-User.comparePassword = async (password, hashedPassword) => {
-   return await bcrypt.compare(password, hashedPassword);
-};
 
 module.exports = User;
