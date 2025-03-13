@@ -8,7 +8,7 @@ const connection = new Sequelize(process.env.DB_NAME, process.env.DB_USER, proce
 });
 
 connection.authenticate()
-  .then(() => console.log(' Kết nối MySQL thành công!'))
-  .catch((err) => console.error(' Lỗi kết nối MySQL:', err));
+  .then(() => console.log('Kết nối MySQL thành công!'))
+  .catch((err) => console.error('Lỗi kết nối MySQL:', err));
 
 module.exports = connection;
